@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ruler">
+  <meta name="description" content="Turn your phone into a ruler. Calibrated for accuracy. Free.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root { --accent: #fde047; }
+  </style>
+  <title>Ruler — FreeCuzFU</title>
+</head>
+<body>
+
+  <svg id="ruler" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+
+  <div class="top-bar">
+    <a href="https://freecuzfu.com" class="back-link">← FreeCuzFU</a>
+    <div class="unit-toggle" role="tablist" aria-label="Unit">
+      <button type="button" data-unit="cm" role="tab" aria-selected="true">cm</button>
+      <button type="button" data-unit="in" role="tab" aria-selected="false">in</button>
+    </div>
+    <button type="button" id="cal-btn" class="cal-btn">Calibrate</button>
+    <button type="button" id="install-btn" class="cal-btn" hidden>↓ Install</button>
+  </div>
+
+  <div id="cal-modal" class="modal" hidden>
+    <div class="modal-panel">
+      <h2>Calibrate</h2>
+      <p class="modal-hint">A phone can't tell how big its own screen is. Pick your model to calibrate.</p>
+
+      <label class="field-label" for="phone-select">Phone model</label>
+      <select id="phone-select">
+        <option value="">— select yours —</option>
+        <optgroup label="iPhone">
+          <option value="460">iPhone 12 / 13 / 14 / 15 / 15 Plus / 15 Pro / 15 Pro Max</option>
+          <option value="476">iPhone 12 mini / 13 mini</option>
+          <option value="458">iPhone X / XS / XS Max / 11 Pro / 11 Pro Max / 13 Pro Max / 14 Plus</option>
+          <option value="326">iPhone 11 / XR / SE (2020/2022) / 8 / 7 / 6s</option>
+          <option value="401">iPhone 8 Plus / 7 Plus / 6s Plus</option>
+        </optgroup>
+        <optgroup label="Google Pixel">
+          <option value="489">Pixel 8 Pro</option>
+          <option value="428">Pixel 8</option>
+          <option value="512">Pixel 7 Pro / 6 Pro</option>
+          <option value="416">Pixel 7</option>
+          <option value="429">Pixel 7a / 6a</option>
+          <option value="411">Pixel 6</option>
+        </optgroup>
+        <optgroup label="Samsung Galaxy">
+          <option value="505">Galaxy S24 Ultra / S23 Ultra / S22 Ultra</option>
+          <option value="513">Galaxy S24+</option>
+          <option value="416">Galaxy S24</option>
+          <option value="393">Galaxy S23+ / S22+</option>
+          <option value="425">Galaxy S23 / S22</option>
+        </optgroup>
+        <optgroup label="OnePlus">
+          <option value="510">OnePlus 12</option>
+          <option value="525">OnePlus 11</option>
+        </optgroup>
+      </select>
+
+      <details class="manual-cal">
+        <summary>Not listed? Calibrate manually</summary>
+
+        <label class="field-label" for="ref-select">Reference object</label>
+        <select id="ref-select">
+          <option value="85.60|53.98">Credit / debit card — 85.6 × 54 mm</option>
+          <option value="24.26|24.26">US quarter — 24.3 mm</option>
+          <option value="19.05|19.05">US penny — 19.1 mm</option>
+          <option value="23.43|23.43">UK £1 coin — 23.4 mm</option>
+          <option value="23.25|23.25">€1 coin — 23.3 mm</option>
+        </select>
+
+        <div class="ref-stage">
+          <div id="ref-shape" class="ref-shape"></div>
+        </div>
+        <input type="range" id="cal-slider" min="0.3" max="2.5" step="0.002" value="1" aria-label="Calibration scale">
+        <p class="modal-hint small">Hold the real object flat against the yellow shape. Slide until they line up. Save.</p>
+      </details>
+
+      <div class="modal-actions">
+        <button type="button" id="cal-cancel" class="btn-secondary" hidden>Cancel</button>
+        <button type="button" id="cal-save" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
